@@ -5,7 +5,7 @@ export function validatePoints(value, max = 9999) {
 }
 export function createSession(mode, names) {
   if (!MODES.includes(mode)) throw new Error('Choose Qwirkle or Scrabble.');
-  if (![2,3,4].includes(names.length)) throw new Error('Choose two to four players.');
+  if (!Array.isArray(names) || names.length < 2) throw new Error('Add at least two players.');
   return {id:crypto.randomUUID(),mode,players:names.map((name,index)=>({name:String(name).trim().slice(0,24)||`Player ${index+1}`})),entries:[],currentPlayer:0,ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 export function entryScore(mode, base, bonus = 0) {

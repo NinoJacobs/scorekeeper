@@ -1,6 +1,6 @@
 # Tabletop Scorekeeper
 
-A mobile score sheet for physical Qwirkle and Scrabble games. Supports 2–4 named players, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
+A mobile score sheet for physical Qwirkle and Scrabble games. Supports two or more named players with no fixed player cap, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
 
 Plain HTML, CSS and JavaScript. No backend, login, dependencies or build step. Scores are saved in this browser’s local storage, with multiple saved games and refresh recovery. They do not synchronize across phones. Clearing browser storage removes saved score sheets; CSV download provides a separate copy. Storage failures are shown instead of claiming a successful save.
 
@@ -32,3 +32,5 @@ Python is used only for the convenience preview command and Node 20+ only for th
 Link directly to a mode with `?game=qwirkle` or `?game=scrabble`. Saved sessions use a hash ID that only identifies data already stored in that browser; sharing it does not share the scores. The app links back to the Tabletop hub.
 
 `score.js` contains immutable scoring and adjustment logic, `app.js` manages the interface and storage. Tests cover arithmetic, multiple Qwirkle bonuses, bingo, final deductions/credits, tie-breaking, edit, undo, serialized state, validation and immutability.
+
+Use **Add player** to add seats and the remove button beside a name to remove a seat during setup. At least two remain. Larger scoreboards wrap into rows on phones. Existing saved games keep their players and scores.
