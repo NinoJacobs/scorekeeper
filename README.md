@@ -11,6 +11,7 @@ Enter a turn’s points before any bonus selected in the app. If a bonus is alre
 - Qwirkle: +6 for each completed six-tile line. The end screen optionally adds +6 for going out. Leave it off if already recorded.
 - Scrabble: +50 for using seven tiles in a turn. At finish, enter remaining rack values to deduct them. If a player emptied their rack, credit them the other players’ remaining values. With nobody going out, only deductions apply. A final-score tie uses scores before rack adjustments; an unresolved tie remains a shared win.
 - A pass or exchange records zero and moves to the next player. Tap a player’s score to choose a different person for the next entry.
+- **Edit score** and **Undo** sit directly below the scoreboard after a turn is recorded. Undo removes the latest turn, restores that player’s turn and refills the entry form so a mistaken score can be corrected and submitted again. Older turns have an **Edit** button in the history.
 - Edit recalculates a previous entry, including its owner, base points and bonus. Undo removes the latest turn and restores that player’s turn. Reopen removes final adjustments while keeping all turn entries.
 
 References linked from the app’s help:
