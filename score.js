@@ -1,16 +1,17 @@
-export const MODES = ['qwirkle', 'scrabble'];
+export const MODES = ['qwirkle', 'scrabble', 'flip7'];
 export function validatePoints(value, max = 9999) {
   if (!Number.isInteger(value) || value < 0 || value > max) throw new Error(`Enter a whole number from 0 to ${max}.`);
   return value;
 }
 export function createSession(mode, names) {
-  if (!MODES.includes(mode)) throw new Error('Choose Qwirkle or Scrabble.');
+  if (!MODES.includes(mode)) throw new Error('Choose Qwirkle, Scrabble or Flip 7.');
   if (!Array.isArray(names) || names.length < 2) throw new Error('Add at least two players.');
   return {id:crypto.randomUUID(),mode,players:names.map((name,index)=>({name:String(name).trim().slice(0,24)||`Player ${index+1}`})),entries:[],currentPlayer:0,ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 export function entryScore(mode, base, bonus = 0) {
   validatePoints(base);validatePoints(bonus,12);
   if (mode==='scrabble' && bonus>1) throw new Error('A turn can have one bingo bonus.');
+  if(mode==='flip7'){if(bonus)throw Error('Flip 7 bonuses are calculated from the cards.');return base;}
   return base + bonus*(mode==='qwirkle'?6:50);
 }
 export function addEntry(session, {base=0,bonus=0,note='',kind='score'}) {
@@ -52,7 +53,7 @@ export function totals(session,withEnding=true) {
   if (withEnding&&session.ending) {
     const {finisher,remainders}=session.ending;
     if (session.mode==='qwirkle') {if (finisher!==null) result[finisher]+=6;}
-    else {remainders.forEach((n,i)=>result[i]-=n);if(finisher!==null)result[finisher]+=remainders.reduce((sum,n)=>sum+n,0);}
+    else if(session.mode==='scrabble') {remainders.forEach((n,i)=>result[i]-=n);if(finisher!==null)result[finisher]+=remainders.reduce((sum,n)=>sum+n,0);}
   }
   return result;
 }

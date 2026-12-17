@@ -1,6 +1,6 @@
 # Tabletop Scorekeeper
 
-A mobile score sheet for physical Qwirkle and Scrabble games. Supports two or more named players with no fixed player cap, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
+A mobile score sheet for physical Qwirkle, Scrabble and Flip 7 games. Supports two or more named players with no fixed player cap, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
 
 Plain HTML, CSS and JavaScript. No backend, login, dependencies or build step. Scores are saved in this browser’s local storage, with multiple saved games and refresh recovery. They do not synchronize across phones. Clearing browser storage removes saved score sheets; CSV download provides a separate copy. Storage failures are shown instead of claiming a successful save.
 
@@ -35,3 +35,7 @@ Link directly to a mode with `?game=qwirkle` or `?game=scrabble`. Saved sessions
 `score.js` contains immutable scoring and adjustment logic, `app.js` manages the interface and storage. Tests cover arithmetic, multiple Qwirkle bonuses, bingo, final deductions/credits, tie-breaking, edit, undo, serialized state, validation and immutability.
 
 Use **Add player** to add seats and the remove button beside a name to remove a seat during setup. At least two remain. Larger scoreboards wrap into rows on phones. Existing saved games keep their players and scores.
+
+## Flip 7
+
+Open `?game=flip7`. Record every player’s final number cards, plus-card total, ×2 and Bust at the end of each physical round. Seven unique numbers automatically add 15. ×2 doubles only the number-card sum. A unique leader at 200 or more wins after the complete round; tied leaders keep playing. Physical action cards are resolved at the table. Edit any round or undo the most recent complete round; totals and winner status recalculate. Scores save on this device and export using Download scores. [Official rules and FAQs](https://theop.games/pages/flip-7-faqs).
