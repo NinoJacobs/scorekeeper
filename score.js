@@ -1,15 +1,17 @@
-export const MODES = ['qwirkle', 'scrabble', 'flip7'];
+export const MODES = ['qwirkle', 'scrabble', 'flip7', 'phase10', 'skyjo'];
 export function validatePoints(value, max = 9999) {
   if (!Number.isInteger(value) || value < 0 || value > max) throw new Error(`Enter a whole number from 0 to ${max}.`);
   return value;
 }
 export function createSession(mode, names) {
-  if (!MODES.includes(mode)) throw new Error('Choose Qwirkle, Scrabble or Flip 7.');
+  if (!MODES.includes(mode)) throw new Error('Choose a supported game.');
   if (!Array.isArray(names) || names.length < 2) throw new Error('Add at least two players.');
   return {id:crypto.randomUUID(),mode,players:names.map((name,index)=>({name:String(name).trim().slice(0,24)||`Player ${index+1}`})),entries:[],currentPlayer:0,ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 export function entryScore(mode, base, bonus = 0) {
+  if(mode==='skyjo'){if(!Number.isInteger(base)||base< -24||base>288||bonus!==0)throw Error('Invalid Skyjo score.');return base;}
   validatePoints(base);validatePoints(bonus,12);
+  if(mode==='phase10'){if(base>250||base%5||bonus)throw Error('Invalid Phase 10 score.');return base;}
   if (mode==='scrabble' && bonus>1) throw new Error('A turn can have one bingo bonus.');
   if(mode==='flip7'){if(bonus)throw Error('Flip 7 bonuses are calculated from the cards.');return base;}
   return base + bonus*(mode==='qwirkle'?6:50);
@@ -58,6 +60,7 @@ export function totals(session,withEnding=true) {
   return result;
 }
 export function winners(session) {
+  if(['skyjo','phase10'].includes(session.mode)){if(session.roundWinners?.length)return [...session.roundWinners];const values=totals(session);let eligible=values.map((_,i)=>i);if(session.mode==='phase10'){const highest=Math.max(...(session.phases||values.map(()=>1)));eligible=eligible.filter(i=>(session.phases?.[i]||1)===highest);}const low=Math.min(...eligible.map(i=>values[i]));return eligible.filter(i=>values[i]===low);}
   const scores=totals(session),max=Math.max(...scores),tied=scores.flatMap((n,i)=>n===max?[i]:[]);
   if (session.mode==='scrabble'&&session.ending&&tied.length>1){const raw=totals(session,false),best=Math.max(...tied.map(i=>raw[i]));return tied.filter(i=>raw[i]===best);}
   return tied;

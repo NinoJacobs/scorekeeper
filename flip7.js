@@ -1,4 +1,4 @@
-import {totals} from './score.js?v=flip7';
+import {totals} from './score.js?v=roundgames1';
 export function flipScore({cards=[],modifier=0,double=false,bust=false}={}){
  if(typeof bust!=='boolean'||typeof double!=='boolean')throw Error('Choose valid round options.');
  if(bust)return 0;

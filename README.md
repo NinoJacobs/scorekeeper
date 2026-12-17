@@ -1,6 +1,6 @@
 # Tabletop Scorekeeper
 
-A mobile score sheet for physical Qwirkle, Scrabble and Flip 7 games. Supports two or more named players with no fixed player cap, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
+A mobile score sheet for physical Qwirkle, Scrabble, Flip 7, Phase 10 and Skyjo games. Supports two or more named players with no fixed player cap, turn scores, bonuses, passes, tile exchanges, corrections, undo, final adjustments and CSV downloads.
 
 Plain HTML, CSS and JavaScript. No backend, login, dependencies or build step. Scores are saved in this browser’s local storage, with multiple saved games and refresh recovery. They do not synchronize across phones. Clearing browser storage removes saved score sheets; CSV download provides a separate copy. Storage failures are shown instead of claiming a successful save.
 
@@ -39,3 +39,11 @@ Use **Add player** to add seats and the remove button beside a name to remove a 
 ## Flip 7
 
 Open `?game=flip7`. Record every player’s final number cards, plus-card total, ×2 and Bust at the end of each physical round. Seven unique numbers automatically add 15. ×2 doubles only the number-card sum. A unique leader at 200 or more wins after the complete round; tied leaders keep playing. Physical action cards are resolved at the table. Edit any round or undo the most recent complete round; totals and winner status recalculate. Scores save on this device and export using Download scores. [Official rules and FAQs](https://theop.games/pages/flip-7-faqs).
+
+## Phase 10 and Skyjo
+
+Open `?game=phase10` or `?game=skyjo`. Both support complete-round entry, saved games, CSV, edit any round and undo. Phase 10 tracks each current phase, displays its requirement, advances only completed phases and uses leftover-card penalties (1–9: 5; 10–12: 10; Skip: 15; Wild: 25). Finishing phase 10 takes priority over total score; simultaneous finishers compare penalties. A remaining tie enters a phase-10 playoff for only those tied players, won by the first to go out. Corrections replay progression from round one; undo later rounds first if a correction would finish the game before later recorded rounds.
+
+Skyjo accepts final grid totals −24 to 144, after column clears and before doubling. Select the player who revealed their last card; their positive score doubles unless strictly lower than every other score, including ties. Zero/negative scores never double. The game ends after a complete round once any total reaches 100; lowest total wins and exact ties share the win. Physical cards, phase validation and grid clearing are handled at the table.
+
+Rules: https://www.phase10.com/instructions and https://magilano.com/en/products/skyjo .
